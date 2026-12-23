@@ -1,0 +1,243 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Evoluter design system — dark-only.
+ * Deep ink-blue canvas, electric teal → lime "aurora" accent,
+ * Space Grotesk display type + DM Sans body.
+ * All colors are oklch semantic tokens; never hardcode colors in components.
+ */
+
+@theme inline {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-heat-strong: var(--heat-strong);
+  --color-heat-ok: var(--heat-ok);
+  --color-heat-warn: var(--heat-warn);
+  --color-heat-bad: var(--heat-bad);
+  --color-heat-none: var(--heat-none);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.155 0.02 255);
+  --foreground: oklch(0.94 0.015 240);
+  --card: oklch(0.205 0.025 255);
+  --card-foreground: oklch(0.94 0.015 240);
+  --popover: oklch(0.23 0.03 255);
+  --popover-foreground: oklch(0.94 0.015 240);
+  --primary: oklch(0.82 0.16 185);
+  --primary-foreground: oklch(0.18 0.05 220);
+  --primary-glow: oklch(0.86 0.18 135);
+  --secondary: oklch(0.27 0.03 255);
+  --secondary-foreground: oklch(0.94 0.015 240);
+  --muted: oklch(0.25 0.02 255);
+  --muted-foreground: oklch(0.67 0.02 255);
+  --accent: oklch(0.29 0.04 250);
+  --accent-foreground: oklch(0.94 0.015 240);
+  --destructive: oklch(0.63 0.2 25);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --success: oklch(0.8 0.17 150);
+  --warning: oklch(0.82 0.15 85);
+  --heat-strong: oklch(0.75 0.17 150);
+  --heat-ok: oklch(0.78 0.14 115);
+  --heat-warn: oklch(0.8 0.15 80);
+  --heat-bad: oklch(0.62 0.2 25);
+  --heat-none: oklch(0.27 0.02 255);
+  --border: oklch(0.3 0.025 255);
+  --input: oklch(0.28 0.02 255);
+  --ring: oklch(0.82 0.16 185);
+  --chart-1: oklch(0.82 0.16 185);
+  --chart-2: oklch(0.86 0.18 135);
+  --chart-3: oklch(0.8 0.15 85);
+  --chart-4: oklch(0.63 0.2 25);
+  --chart-5: oklch(0.7 0.12 300);
+  --sidebar: oklch(0.205 0.025 255);
+  --sidebar-foreground: oklch(0.94 0.015 240);
+  --sidebar-primary: oklch(0.82 0.16 185);
+  --sidebar-primary-foreground: oklch(0.18 0.05 220);
+  --sidebar-accent: oklch(0.27 0.03 255);
+  --sidebar-accent-foreground: oklch(0.94 0.015 240);
+  --sidebar-border: oklch(0.3 0.025 255);
+  --sidebar-ring: oklch(0.82 0.16 185);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--primary), var(--primary-glow));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glow-ring {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--primary) 40%, transparent),
+    0 12px 44px -14px color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+@utility card-glow {
+  background:
+    radial-gradient(120% 90% at 15% 0%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 60%),
+    var(--card);
+}
+
+.animate-rise {
+  animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/*
+ * Printable paper — watermarked export (questions + answer key).
+ * A print-friendly light theme lives only on the /print route.
+ */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+.print-root {
+  background: #ffffff;
+  color: #111827;
+  min-height: 100vh;
+}
+
+.print-watermark {
+  position: fixed;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-28deg);
+  font-family: var(--font-display);
+  font-size: 58px;
+  font-weight: 700;
+  color: rgba(17, 24, 39, 0.07);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.print-paper {
+  position: relative;
+  z-index: 1;
+}
+
+.print-q {
+  break-inside: avoid;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.1);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.print-key {
+  break-inside: avoid;
+  border-top: 2px solid rgba(17, 24, 39, 0.2);
+}
+
+@media print {
+  html:has(.print-root),
+  body:has(.print-root) {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .print-no {
+    display: none !important;
+  }
+}
