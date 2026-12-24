@@ -14,8 +14,7 @@
     "test:watch": "vitest"
   },
   "overrides": {
-    "rolldown": "1.2.1",
-    "@ai-sdk/provider": "4.0.33"
+    "rolldown": "1.2.1"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.77",
